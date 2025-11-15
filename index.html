@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Minesweeper - Temukan Semua Bom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💣 Minesweeper</h1>
+            <p class="subtitle">Temukan semua bom tanpa menginjak!</p>
+        </header>
+
+        <div class="game-info">
+            <div class="info-item">
+                <span class="label">Waktu:</span>
+                <span id="timer" class="value">0</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Bom:</span>
+                <span id="mines-count" class="value">10</span>
+            </div>
+            <div class="info-item">
+                <span class="label">High Score:</span>
+                <span id="high-score" class="value">-</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <select id="difficulty" class="btn-control">
+                <option value="easy">Mudah (8x8, 10 bom)</option>
+                <option value="medium">Sedang (12x12, 20 bom)</option>
+                <option value="hard">Sulit (16x16, 40 bom)</option>
+            </select>
+            <button id="new-game" class="btn-primary">Game Baru</button>
+            <button id="flag-mode" class="btn-secondary">Mode: Buka</button>
+        </div>
+
+        <div class="game-container">
+            <canvas id="game-canvas"></canvas>
+            <div id="game-over" class="game-over hidden">
+                <div class="game-over-content">
+                    <h2 id="game-result"></h2>
+                    <p id="game-message"></p>
+                    <button id="play-again" class="btn-primary">Main Lagi</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>Cara Bermain:</h3>
+            <ul>
+                <li><strong>Klik/Tap:</strong> Buka kotak</li>
+                <li><strong>Klik Kanan/Tap Lama:</strong> Tandai bendera</li>
+                <li><strong>Angka:</strong> Menunjukkan jumlah bom di sekitar kotak</li>
+                <li><strong>Tujuan:</strong> Buka semua kotak yang tidak ada bom</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
